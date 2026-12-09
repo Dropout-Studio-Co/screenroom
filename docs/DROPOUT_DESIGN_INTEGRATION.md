@@ -6,7 +6,7 @@
 
 ## Upstream reviewed and its actual ownership
 
-Private repo: `beyourahi/dropout-design-system` on `main`, inspected at commit `41406ab436ef2b9c1edcf69e9d4ada4b94d13eec` (2026-10-25). Sources reviewed: `README.md`, `DESIGN.md`, `GUIDELINES.md`, DTCG 2025.10 source `src/lib/tokens/tokens.json`, and `consumer-inventory.json`. On inspection, official consumer inventory listed Dropout Studio, Horcrux and beyourahi.com; **this app had not been registered**. That must be addressed through the approved process, not bypassed.
+Private repo: `Dropout-Studio-Co/dropout-design-system` on `main`, inspected at commit `41406ab436ef2b9c1edcf69e9d4ada4b94d13eec` (2026-10-25). Sources reviewed: `README.md`, `DESIGN.md`, `GUIDELINES.md`, DTCG 2025.10 source `src/lib/tokens/tokens.json`, and `consumer-inventory.json`. On inspection, official consumer inventory listed Dropout Studio, Horcrux and beyourahi.com; **this app had not been registered**. That must be addressed through the approved process, not bypassed.
 
 Canonical chain: DTCG semantic tokens → foundations → shadcn-svelte/Bits UI → Dropout `ui/` primitives → `signature/` elements → `patterns/` → consuming product. Canonical source `src/lib/` stays in private DS upstream; approved immutable-commit-pinned *vendoring* into a consumer's own `src/lib/ds` uses manifest `vendor/dropout-design-system/manifest.json`, source SHA and hashes. No public registry/source download supported. **Do not bundle DS private source in this planning ZIP or republish it.** A future public app distribution must separately clear DS licensing/source policy.
 
