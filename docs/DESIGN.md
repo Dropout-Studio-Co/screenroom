@@ -10,7 +10,7 @@ An unmistakably cinematic, quiet and fast personal film library with a high-end 
 
 ## Design source of truth — Dropout Studio Design System (confirmed)
 
-**Canonical private upstream:** `https://github.com/beyourahi/dropout-design-system`, `DESIGN.md`, `GUIDELINES.md`, `src/lib/tokens/tokens.json`, source `src/lib/`, and `component-lifecycle.json`. Reviewed default-branch commit on 2026-10-25: `41406ab436ef2b9c1edcf69e9d4ada4b94d13eec` (provenance checkpoint, **not** permission to copy source into public planning materials). `docs/DROPOUT_DESIGN_INTEGRATION.md` contains the exact adoption and verification plan.
+**Canonical private upstream:** `https://github.com/Dropout-Studio-Co/dropout-design-system`, `DESIGN.md`, `GUIDELINES.md`, `src/lib/tokens/tokens.json`, source `src/lib/`, and `component-lifecycle.json`. Reviewed default-branch commit on 2026-10-25: `41406ab436ef2b9c1edcf69e9d4ada4b94d13eec` (provenance checkpoint, **not** permission to copy source into public planning materials). `docs/DROPOUT_DESIGN_INTEGRATION.md` contains the exact adoption and verification plan.
 
 - Black-first, premium, editorial, restrained, typographic; content art supplies the cinematic richness. Canonical `.dark` theme, neutral ink/semantic surfaces and a deliberate `signal` action accent. **No pale-green prototype color scheme or invented local token ramp.** No copy/pixel replication of Netflix/Dflix.
 - Consume semantic Dropout DTCG tokens and approved primitives/signature components/patterns through the private pinned vendored path (`src/lib/ds` in a supported consumer); no competing shadcn/variants, extra color utilities, local CSS kits or generic-component forks.
