@@ -7,6 +7,7 @@ tmp_screenshots/
 
 # Private proprietary Dropout Design System material stays local.
 /src/lib/ds/
+/vendor/ds-design-system/
 /vendor/dropout-design-system/
 # The pinned Sparkle distribution is fetched, not committed; scripts/fetch-sparkle.sh
 # verifies its sha256 before it lands here.

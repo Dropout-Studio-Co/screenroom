@@ -23,7 +23,7 @@
 - `apps/desktop/examples/export_ds_tokens.rs` reads the private DS at its pinned commit and writes `apps/desktop/src/design/ds_pinned.rs`.
 - That generated file is Git-ignored; the exporter and the neutral fallback in `apps/desktop/src/design/mod.rs` are committed.
 - `apps/desktop/build.rs` exposes the pin when the file is present and the fallback otherwise, so a clean checkout builds without the DS.
-- The active theme string `dropout-design-system@<commit> semantic.dark` is visible in the running application, so a screenshot shows the pin used.
+- The active theme string `ds-design-system@<commit> semantic.dark` is visible in the running application, so a screenshot shows the pin used.
 
 See [`docs/DROPOUT_DESIGN_INTEGRATION.md`](docs/DROPOUT_DESIGN_INTEGRATION.md).
 
