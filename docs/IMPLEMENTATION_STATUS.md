@@ -172,7 +172,7 @@ state is recoverable from Git as well as from the working directory.
 | `.worktrees/cache-controls` | `archive/cache-controls-2026-10-25` | `c1145aa` | Same plus artwork-cache work (113 files) |
 
 Checks on those snapshots: no private Dropout tokens (`dropout_tokens.g.dart`),
-no `vendor/dropout-design-system`, no `.env`/certificates/keystores and no user
+no `vendor/ds-design-system`, no `.env`/certificates/keystores and no user
 media were committed. Build caches (`build/`, `.dart_tool/`, `.artifacts/`) were
 excluded by the worktrees' own `.gitignore`. Largest committed blobs are the
 pre-existing `reference/prototype-v0.1.zip` (573 KB) and a pre-existing test
@@ -813,7 +813,7 @@ prefix changes or a development copy is removed.
 | Bundle assembles, `Info.plist` valid, Gatekeeper quarantine cleared for a locally built copy | yes |
 | Runs **outside cargo**, from `dist/Screenroom.app` | yes — library, playback, Settings all exercised |
 | libmpv loaded from the bundle, client API 2.5 | yes |
-| Private DS pin in the bundled theme | `dropout-design-system@c000425 semantic-dark` |
+| Private DS pin in the bundled theme | `ds-design-system@c000425 semantic-dark` |
 | Progress written while playing | yes, 10.4 s → 16.8 s in the live database |
 
 **What the bundle does not do:** libmpv's own dependencies (FFmpeg, libass,

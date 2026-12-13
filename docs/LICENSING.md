@@ -168,7 +168,7 @@ foundations pin is `41406ab436ef2b9c1edcf69e9d4ada4b94d13eec`.
 
 - No MIT grant is inferred for its source, tokens, generated values, assets or any
   derived adapter.
-- It stays ignored locally (`/vendor/dropout-design-system/`, `/src/lib/ds/`,
+- It stays ignored locally (`/vendor/ds-design-system/`, `/src/lib/ds/`,
   `**/design/dropout_tokens.g.dart`) and never appears in a public package, issue,
   screenshot bundle or planning archive.
 - Each platform maps the same semantic roles through its own presentation layer.

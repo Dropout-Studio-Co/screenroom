@@ -5,7 +5,7 @@ use serde_json::Value;
 
 const ROOT_PX: f64 = 16.0;
 
-const DEFAULT_TOKENS: &str = "dropout-design-system/src/lib/tokens/tokens.json";
+const DEFAULT_TOKENS: &str = "ds-design-system/src/lib/tokens/tokens.json";
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let tokens_path = match std::env::args().nth(1) {
@@ -86,10 +86,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         &["shellPad", "contentPad", "section", "fieldX", "fieldY"],
     )?;
 
-    let provenance = match &revision {
-        Some(revision) => format!("dropout-design-system@{revision} semantic.dark"),
-        None => "dropout-design-system (revision unknown) semantic.dark".to_string(),
-    };
+    let provenance = format_provenance(revision.as_deref());
 
     let mut out = String::new();
     out.push_str(
@@ -114,7 +111,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         control
     ));
     out.push_str(&format!("    spacing: Spacing {{\n{}\n    }},\n", spacing));
-    out.push_str(&format!("    provenance: \"{provenance}\",\n}};\n"));
+    out.push_str(&format!("    provenance: {provenance:?},\n}};\n"));
 
     let target = Path::new(env!("CARGO_MANIFEST_DIR")).join("src/design/ds_pinned.rs");
     std::fs::write(&target, out)?;
@@ -128,9 +125,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 fn default_tokens_path() -> Result<PathBuf, Box<dyn std::error::Error>> {
     let home = std::env::var_os("HOME").ok_or("HOME is not set")?;
-    let path = PathBuf::from(home)
-        .join("Desktop/projects")
-        .join(DEFAULT_TOKENS);
+    let path = default_tokens_path_in(Path::new(&home));
     if path.is_file() {
         return Ok(path);
     }
@@ -139,6 +134,20 @@ fn default_tokens_path() -> Result<PathBuf, Box<dyn std::error::Error>> {
         path.display()
     )
     .into())
+}
+
+fn default_tokens_path_in(home: &Path) -> PathBuf {
+    home.join("Desktop/projects").join(DEFAULT_TOKENS)
+}
+
+fn format_provenance(revision: Option<&str>) -> String {
+    match revision
+        .map(str::trim)
+        .filter(|revision| !revision.is_empty())
+    {
+        Some(revision) => format!("ds-design-system@{revision} semantic.dark"),
+        None => "ds-design-system (revision unknown) semantic.dark".to_string(),
+    }
 }
 
 fn design_system_revision(tokens_path: &Path) -> Option<String> {
@@ -299,5 +308,44 @@ fn encode(value: f64) -> f64 {
         12.92 * value
     } else {
         1.055 * value.powf(1.0 / 2.4) - 0.055
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn default_tokens_points_to_ds_design_system() {
+        assert_eq!(
+            DEFAULT_TOKENS,
+            "ds-design-system/src/lib/tokens/tokens.json"
+        );
+        assert_eq!(
+            default_tokens_path_in(Path::new("/tmp/home")),
+            PathBuf::from("/tmp/home/Desktop/projects/ds-design-system/src/lib/tokens/tokens.json")
+        );
+    }
+
+    #[test]
+    fn format_provenance_includes_trimmed_revision() {
+        assert_eq!(
+            format_provenance(Some("d0be6b2")),
+            "ds-design-system@d0be6b2 semantic.dark"
+        );
+        assert_eq!(
+            format_provenance(Some("  abc1234\n")),
+            "ds-design-system@abc1234 semantic.dark"
+        );
+    }
+
+    #[test]
+    fn format_provenance_falls_back_on_missing_or_blank_revision() {
+        for revision in [None, Some(""), Some("   "), Some("\t\n")] {
+            assert_eq!(
+                format_provenance(revision),
+                "ds-design-system (revision unknown) semantic.dark"
+            );
+        }
     }
 }
