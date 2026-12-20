@@ -34,6 +34,7 @@ command -v meson >/dev/null || fail "meson is required: brew install meson"
 command -v ninja >/dev/null || fail "ninja is required: brew install ninja"
 command -v pkg-config >/dev/null || fail "pkg-config is required: brew install pkg-config"
 command -v clang >/dev/null || fail "clang comes with the macOS command line tools"
+command -v swiftc >/dev/null || fail "swiftc comes with the macOS command line tools"
 
 mkdir -p "$work" "$downloads" "$prefix"
 rm -rf "$frameworks"
@@ -127,49 +128,15 @@ ninja -C build >"$work/libplacebo-build.log" 2>&1 \
 ninja -C build install >"$work/libplacebo-install.log" 2>&1 \
   || { tail -20 "$work/libplacebo-install.log" >&2; fail "libplacebo install failed"; }
 
-apply_mpv_patch() {
-  python3 - "$work/mpv-${mpv_version}/meson.build" <<'PATCH'
-import shutil
-import sys
-
-path = sys.argv[1]
-with open(path, encoding="utf-8") as handle:
-    text = handle.read()
-
-if "sources += files('osdep/utils-mac.c')" not in text:
-    text = text.replace(
-        """if darwin
-    path_source = files('osdep/path-darwin.c')
-    timer_source = files('osdep/timer-darwin.c')
-endif""",
-        """if darwin
-    path_source = files('osdep/path-darwin.c')
-    timer_source = files('osdep/timer-darwin.c')
-    sources += files('osdep/utils-mac.c')
-endif""",
-        1,
-    )
-    text = text.replace("""    sources += files('osdep/language-mac.c',
-                     'osdep/utils-mac.c',
-                     'osdep/mac/app_bridge.m',""", """    sources += files('osdep/language-mac.c',
-                     'osdep/mac/app_bridge.m',""", 1)
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(text)
-PATCH
-}
-
-original="$work/meson-build.orig"
-cp "$work/mpv-${mpv_version}/meson.build" "$original"
-apply_mpv_patch
-if ! cmp -s "$original" "$work/mpv-${mpv_version}/meson.build"; then
-  ( cd "$work/mpv-${mpv_version}" && diff -u "$original" meson.build | sed "s#$original#a/meson.build#" ) \
-    >"$root/vendor/lgpl/mpv-lgpl-build.patch" || true
-fi
+rm -f "$root/vendor/lgpl/mpv-lgpl-build.patch"
 
 mpv_flags=(
   -Dprefix="$prefix"
   -Dlibmpv=true
-  -Dcocoa=disabled
+  -Dcocoa=enabled
+  -Dgl-cocoa=enabled
+  -Dmacos-cocoa-cb=enabled
+  -Dswift-build=enabled
   -Dcplayer=false
   -Dgpl=false
   -Dbuild-date=false
